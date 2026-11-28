@@ -8,6 +8,7 @@ interface MatchCardProps {
   awayScore: number;
   status: MatchStatus;
   kickoffTime: string;
+  onGoal?: (team: "home" | "away") => void;
 }
 
 export function MatchCard({
@@ -18,6 +19,7 @@ export function MatchCard({
   awayScore,
   status,
   kickoffTime,
+  onGoal,
 }: MatchCardProps) {
   const statusStyles: Record<MatchStatus, string> = {
     LIVE: "bg-red-500/15 text-red-400 border-red-500/30",
@@ -41,8 +43,17 @@ export function MatchCard({
 
       {/* Scoreboard Row */}
       <div className="flex items-center justify-between gap-4">
-        <div className="flex-1 text-left">
+        <div className="flex flex-1 items-center justify-start gap-2">
           <p className="text-lg font-semibold text-white">{homeTeam}</p>
+          {status === "LIVE" && onGoal && (
+            <button
+              type="button"
+              onClick={() => onGoal("home")}
+              className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-200 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+            >
+              +1
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-3 rounded-lg bg-zinc-950 px-4 py-2 font-mono text-xl font-bold text-white">
@@ -51,12 +62,21 @@ export function MatchCard({
           <span>{status === "UPCOMING" ? "-" : awayScore}</span>
         </div>
 
-        <div className="flex-1 text-right">
+        <div className="flex flex-1 items-center justify-end gap-2">
+          {status === "LIVE" && onGoal && (
+            <button
+              type="button"
+              onClick={() => onGoal("away")}
+              className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-200 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+            >
+              +1
+            </button>
+          )}
           <p className="text-lg font-semibold text-white">{awayTeam}</p>
         </div>
       </div>
 
-      {/* Conditional Footer: Only renders when status is UPCOMING */}
+      {/* Conditional Footer */}
       {status === "UPCOMING" && (
         <p className="mt-3 text-center text-xs text-zinc-400">
           Kickoff: {kickoffTime}
