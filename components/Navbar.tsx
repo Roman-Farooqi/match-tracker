@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/matches", label: "Matches" },
   { href: "/teams", label: "Teams" },
+  { href: "/notes", label: "Notes" },
 ];
 
 export function Navbar() {
